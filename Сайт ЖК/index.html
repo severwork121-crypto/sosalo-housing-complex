@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖК</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ysabeau+SC:wght@1..1000&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-logo-title">
+                <div class="header-logo">
+                    <img src="images/logo.png" alt="Логотип ЖК" height="70">
+                </div>
+                <div class="header-title">ЖК Сосалово</div>
+            </div>
+            <div class="header-menu">
+                <a href="#credit-calculator" class="header-link">Рассчитать кредит</a>
+                <a href="#news" class="header-link">Новости</a>
+                <a href="#about" class="header-link">О нас</a>
+                <a href="#features" class="header-link">Особенности</a>
+                <a href="#contact" class="header-link">Контакты</a>
+            </div>
+            <div class="header-buttons">
+                <button class="header-button">Получить консультацию</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="slider">
+            <img src="images/pic1.jpg" class="slider-image active" alt="Слайд 1">
+            <img src="images/pic2.jpg" class="slider-image" alt="Слайд 2">
+            <img src="images/pic3.jpg" class="slider-image" alt="Слайд 3">
+            <img src="images/pic4.jpg" class="slider-image" alt="Слайд 4">
+            <img src="images/pic5.jpg" class="slider-image" alt="Слайд 5">
+
+            <div class="slider-texts">
+                <div class="slider-text active">Современные квартиры с видом на парк</div>
+                <div class="slider-text">Удобная парковка для жителей</div>
+                <div class="slider-text">Детская площадка и зоны отдыха</div>
+                <div class="slider-text">Бассейн и фитнес-зона</div>
+                <div class="slider-text">Безопасность и комфорт 24/7</div>
+            </div>
+
+            <div class="slider-progress">
+                <div class="slider-progress-bar" data-index="0"></div>
+                <div class="slider-progress-bar" data-index="1"></div>
+                <div class="slider-progress-bar" data-index="2"></div>
+                <div class="slider-progress-bar" data-index="3"></div>
+                <div class="slider-progress-bar" data-index="4"></div>
+            </div>
+        </div>
+        
+        <section id="about">
+            <div class="about-container">
+                <h2 class="about-title">О проекте</h2>
+                <p class="about-description">
+                    ЖК «Сосалово» — современный жилой комплекс, сочетающий комфорт городской жизни и уют природы. 
+                    Просторные квартиры, развитая инфраструктура, благоустроенные дворы и уникальные виды на парк — всё это создаёт идеальные условия для жизни и отдыха.
+                </p>
+                <div class="about-slider">
+                    <div class="about-slide active">
+                        <img src="images/about1.jpg" alt="Современная архитектура">
+                        <div class="about-slide-text">Современная архитектура и стильные фасады</div>
+                    </div>
+                    <div class="about-slide">
+                        <img src="images/about2.jpg" alt="Зелёные дворы">
+                        <div class="about-slide-text">Зелёные дворы и зоны для прогулок</div>
+                    </div>
+                    <div class="about-slide">
+                        <img src="images/about3.jpg" alt="Инфраструктура">
+                        <div class="about-slide-text">Развитая инфраструктура для всей семьи</div>
+                    </div>
+                </div>
+                <div class="about-slider-dots">
+                    <span class="about-dot active" data-index="0"></span>
+                    <span class="about-dot" data-index="1"></span>
+                    <span class="about-dot" data-index="2"></span>
+                </div>
+            </div>
+        </section>
+        
+        <section id="credit-calculator">
+            <div class="calculator-container">
+                <h2 class="calculator-title">Калькулятор ипотеки</h2>
+                <p class="calculator-subtitle">Рассчитайте ежемесячный платеж и общую стоимость кредита</p>
+                
+                <div class="calculator-content">
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label for="property-price">Стоимость недвижимости (₽)</label>
+                            <input type="number" id="property-price" value="5000000" min="100000" step="100000">
+                            <div class="input-range">
+                                <input type="range" id="property-price-range" min="100000" max="50000000" step="100000" value="5000000">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="down-payment">Первоначальный взнос (₽)</label>
+                            <input type="number" id="down-payment" value="1000000" min="0" step="100000">
+                            <div class="input-range">
+                                <input type="range" id="down-payment-range" min="0" max="20000000" step="100000" value="1000000">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="loan-term">Срок кредита (лет)</label>
+                            <input type="number" id="loan-term" value="20" min="1" max="30" step="1">
+                            <div class="input-range">
+                                <input type="range" id="loan-term-range" min="1" max="30" step="1" value="20">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="interest-rate">Процентная ставка (%)</label>
+                            <input type="number" id="interest-rate" value="12" min="1" max="30" step="0.1">
+                            <div class="input-range">
+                                <input type="range" id="interest-rate-range" min="1" max="30" step="0.1" value="12">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-results">
+                        <div class="result-card main-result">
+                            <div class="result-icon">💰</div>
+                            <div class="result-content">
+                                <div class="result-label">Ежемесячный платеж</div>
+                                <div class="result-value" id="monthly-payment">0 ₽</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-cards">
+                            <div class="result-card">
+                                <div class="result-icon">📊</div>
+                                <div class="result-content">
+                                    <div class="result-label">Общая сумма кредита</div>
+                                    <div class="result-value" id="total-loan">0 ₽</div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <div class="result-icon">💸</div>
+                                <div class="result-content">
+                                    <div class="result-label">Переплата</div>
+                                    <div class="result-value" id="total-interest">0 ₽</div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <div class="result-icon">🏠</div>
+                                <div class="result-content">
+                                    <div class="result-label">Общая стоимость</div>
+                                    <div class="result-value" id="total-cost">0 ₽</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-schedule">
+                            <h3>График платежей</h3>
+                            <div class="schedule-chart">
+                                <canvas id="payment-chart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculator-actions">
+                    <button class="calc-button primary" id="calculate-btn">Рассчитать</button>
+                    <button class="calc-button secondary" id="reset-btn">Сбросить</button>
+                    <button class="calc-button tertiary" id="consultation-btn">Получить консультацию</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Информация о компании -->
+                <div class="footer-section company-info">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Логотип ЖК" height="60">
+                        <h3>ЖК Сосалово</h3>
+                    </div>
+                    <p class="company-description">
+                        Современный жилой комплекс, сочетающий комфорт городской жизни и уют природы. 
+                        Ваш идеальный дом для счастливой жизни.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="ВКонтакте">📘</a>
+                        <a href="#" class="social-link" title="Telegram">📱</a>
+                        <a href="#" class="social-link" title="WhatsApp">💬</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <!-- Навигация -->
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">О проекте</a></li>
+                        <li><a href="#credit-calculator">Калькулятор ипотеки</a></li>
+                        <li><a href="#features">Особенности</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <!-- Услуги -->
+                <div class="footer-section">
+                    <h4>Наши услуги</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Продажа квартир</a></li>
+                        <li><a href="#">Ипотечное кредитование</a></li>
+                        <li><a href="#">Юридическое сопровождение</a></li>
+                        <li><a href="#">Дизайн интерьеров</a></li>
+                        <li><a href="#">Управление недвижимостью</a></li>
+                    </ul>
+                </div>
+
+                <!-- Контакты -->
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <p>+7 (123) 456-7890</p>
+                                <p>+7 (123) 456-7891</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <p>info@жксосалово.ру</p>
+                                <p>sales@жксосалово.ру</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <p>г. Москва, ул. Примерная, 123</p>
+                                <p>Офис продаж: ежедневно 9:00-21:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Обратная связь -->
+                <div class="footer-section feedback-section">
+                    <h4>Обратная связь</h4>
+                    <form class="feedback-form" id="feedback-form">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Телефон" required>
+                        <textarea placeholder="Сообщение" rows="3"></textarea>
+                        <button type="submit" class="feedback-btn">Отправить</button>
+                    </form>
+                </div>
+
+                <!-- Подписка на новости -->
+                <div class="footer-section newsletter-section">
+                    <h4>Новости и акции</h4>
+                    <p>Подпишитесь на рассылку и узнавайте первыми о новых предложениях</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Ваш email" required>
+                        <button type="submit" class="newsletter-btn">Подписаться</button>
+                    </form>
+                    <div class="newsletter-success" id="newsletter-success" style="display: none;">
+                        ✅ Спасибо за подписку!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-bottom-left">
+                        <p>&copy; 2025 ЖК Сосалово. Все права защищены.</p>
+                        <div class="footer-legal">
+                            <a href="#">Политика конфиденциальности</a>
+                            <a href="#">Пользовательское соглашение</a>
+                            <a href="#">Карта сайта</a>
+                        </div>
+                    </div>
+                    <div class="footer-bottom-right">
+                        <div class="payment-methods">
+                            <span>Принимаем к оплате:</span>
+                            <div class="payment-icons">
+                                <span title="Банковские карты">💳</span>
+                                <span title="Сбербанк">🏦</span>
+                                <span title="ВТБ">🏛️</span>
+                                <span title="Наличные">💰</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

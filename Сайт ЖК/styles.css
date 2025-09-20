@@ -1,0 +1,1214 @@
+.advent-pro-text1 {
+  font-family: "Advent Pro", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.jura-text2 {
+  font-family: "Jura", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.ysabeau-sc-text3 {
+  font-family: "Ysabeau SC", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #F5F5F5;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 20px;
+}
+
+body {
+    margin: 0;
+    padding-top: 100px; /* Высота шапки, чтобы контент не был под ней */
+}
+
+.header-title{
+    font-family: "Ysabeau SC", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    color: #000000;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.header-top{
+    background-color: whitesmoke;
+    height: 8%;
+    border-radius: 15px;
+}
+
+.header-menu {
+    font-size: 20px;
+    font-family: "Ysabeau SC", sans-serif;
+    font-weight: 800;
+    display: flex;
+    gap: 20px;
+}
+
+.header-link {
+    text-decoration: none;
+    color: #222222;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.header-link:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.header-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 0;
+    margin-right: 32px;
+}
+
+.header-button {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 20px;
+    border-radius: 10px;
+    margin-right: 0%;
+}
+
+.header-buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: right;
+}
+
+.header-button:hover {
+    background-color: #B87333;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+@media (max-width: 900px) {
+    .header-container {
+        flex-wrap: wrap;
+        padding: 10px 8px;
+    }
+    .header-logo-title {
+        gap: 8px;
+        margin-right: 16px;
+    }
+    .header-title {
+        font-size: 18px;
+    }
+    .header-menu {
+        font-size: 16px;
+        gap: 10px;
+    }
+    .header-button {
+        font-size: 16px;
+        padding: 6px 10px;
+    }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 4vw;
+    }
+    .header-logo-title {
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+    .header-menu {
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+    }
+    .header-link {
+        padding: 10px 0;
+        width: 100%;
+        display: block;
+    }
+    .header-buttons {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 8px;
+        justify-content: flex-start;
+    }
+    .header-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    body {
+        padding-top: 120px; /* чуть больше для мобильной шапки */
+    }
+}
+
+.about-container {
+    max-width: 900px;
+    margin: 60px auto 0 auto;
+    padding: 40px 24px 56px 24px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 4px 32px rgba(184,115,51,0.07);
+    animation: fadeInUp 1.2s cubic-bezier(.23,1.02,.32,1) forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.about-title {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 2.4rem;
+    color: #B87333;
+    margin-bottom: 18px;
+    text-align: left;
+    letter-spacing: 1px;
+    animation: fadeInUp 1.2s 0.2s forwards;
+    opacity: 0;
+}
+
+.about-description {
+    font-family: "Jura", sans-serif;
+    font-size: 1.2rem;
+    color: #222;
+    margin-bottom: 36px;
+    line-height: 1.7;
+    animation: fadeInUp 1.2s 0.4s forwards;
+    opacity: 0;
+}
+
+.about-slider {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f5f5f5;
+    box-shadow: 0 2px 16px rgba(184,115,51,0.07);
+}
+
+.about-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    z-index: 1;
+}
+
+.about-slide.active {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 0.8s;
+}
+
+.about-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+    display: block;
+}
+
+.about-slide-text {
+    background: rgba(184,115,51,0.85);
+    color: #fff;
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    border-radius: 0 0 16px 16px;
+    margin-top: -6px;
+    width: 100%;
+    box-sizing: border-box;
+    letter-spacing: 0.5px;
+}
+
+.about-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.about-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    cursor: pointer;
+    transition: background 0.3s;
+    border: 2px solid #fff;
+}
+
+.about-dot.active {
+    background: #B87333;
+    border-color: #B87333;
+}
+
+@media (max-width: 700px) {
+    .about-container {
+        padding: 20px 4vw 32px 4vw;
+    }
+    .about-slider {
+        height: 180px;
+    }
+    .about-title {
+        font-size: 1.5rem;
+    }
+    .about-description {
+        font-size: 1rem;
+    }
+    .about-slide-text {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Калькулятор кредитов */
+#credit-calculator {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 80px 0;
+    margin: 60px 0;
+}
+
+.calculator-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    animation: fadeInUp 1.2s cubic-bezier(.23,1.02,.32,1) forwards;
+    opacity: 0;
+}
+
+.calculator-title {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 2.8rem;
+    color: #B87333;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    animation: fadeInUp 1.2s 0.2s forwards;
+    opacity: 0;
+}
+
+.calculator-subtitle {
+    font-family: "Jura", sans-serif;
+    font-size: 1.3rem;
+    color: #666;
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeInUp 1.2s 0.4s forwards;
+    opacity: 0;
+}
+
+.calculator-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+    animation: fadeInUp 1.2s 0.6s forwards;
+    opacity: 0;
+}
+
+.calculator-inputs {
+    background: #fff;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(184,115,51,0.1);
+    border: 1px solid rgba(184,115,51,0.1);
+}
+
+.input-group {
+    margin-bottom: 32px;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+.input-group label {
+    display: block;
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-family: "Jura", sans-serif;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input-group input[type="number"]:focus {
+    outline: none;
+    border-color: #B87333;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(184,115,51,0.1);
+}
+
+.input-range {
+    margin-top: 12px;
+}
+
+.input-group input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #B87333;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(184,115,51,0.3);
+    transition: all 0.3s ease;
+}
+
+.input-group input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(184,115,51,0.4);
+}
+
+.input-group input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #B87333;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(184,115,51,0.3);
+}
+
+.calculator-results {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.result-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(184,115,51,0.08);
+    border: 1px solid rgba(184,115,51,0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(184,115,51,0.15);
+}
+
+.result-card.main-result {
+    background: linear-gradient(135deg, #B87333 0%, #d4a574 100%);
+    color: #fff;
+    padding: 32px;
+    border: none;
+}
+
+.result-card.main-result .result-value {
+    color: #fff;
+    font-size: 2.2rem;
+}
+
+.result-icon {
+    font-size: 2rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+.result-content {
+    flex: 1;
+}
+
+.result-label {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.result-card.main-result .result-label {
+    color: rgba(255,255,255,0.9);
+}
+
+.result-value {
+    font-family: "Jura", sans-serif;
+    font-size: 1.8rem;
+    color: #B87333;
+    font-weight: 700;
+}
+
+.result-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.payment-schedule {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(184,115,51,0.08);
+    border: 1px solid rgba(184,115,51,0.1);
+}
+
+.payment-schedule h3 {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.3rem;
+    color: #B87333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.schedule-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    background: #fafafa;
+    border-radius: 12px;
+    border: 2px dashed #e0e0e0;
+}
+
+.calculator-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: fadeInUp 1.2s 0.8s forwards;
+    opacity: 0;
+}
+
+.calc-button {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.calc-button.primary {
+    background: linear-gradient(135deg, #B87333 0%, #d4a574 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(184,115,51,0.3);
+}
+
+.calc-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184,115,51,0.4);
+}
+
+.calc-button.secondary {
+    background: #fff;
+    color: #B87333;
+    border: 2px solid #B87333;
+}
+
+.calc-button.secondary:hover {
+    background: #B87333;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.calc-button.tertiary {
+    background: #f8f9fa;
+    color: #666;
+    border: 2px solid #e0e0e0;
+}
+
+.calc-button.tertiary:hover {
+    background: #e9ecef;
+    color: #333;
+    border-color: #d0d0d0;
+    transform: translateY(-2px);
+}
+
+/* Адаптивность для калькулятора */
+@media (max-width: 1024px) {
+    .calculator-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    
+    .calculator-title {
+        font-size: 2.2rem;
+    }
+    
+    .calculator-subtitle {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #credit-calculator {
+        padding: 60px 0;
+    }
+    
+    .calculator-container {
+        padding: 0 16px;
+    }
+    
+    .calculator-title {
+        font-size: 1.8rem;
+    }
+    
+    .calculator-inputs {
+        padding: 24px;
+    }
+    
+    .result-card {
+        padding: 20px;
+    }
+    
+    .result-card.main-result {
+        padding: 24px;
+    }
+    
+    .result-value {
+        font-size: 1.5rem;
+    }
+    
+    .result-card.main-result .result-value {
+        font-size: 1.8rem;
+    }
+    
+    .calc-button {
+        min-width: 140px;
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+    
+    .calculator-actions {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .calc-button {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .result-cards {
+        gap: 12px;
+    }
+    
+    .result-card {
+        padding: 16px;
+        gap: 16px;
+    }
+    
+    .result-icon {
+        font-size: 1.5rem;
+        min-width: 50px;
+    }
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    color: #fff;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #B87333 0%, #d4a574 50%, #B87333 100%);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr 1.5fr;
+    gap: 40px;
+    padding: 60px 0 40px 0;
+    animation: fadeInUp 1.2s cubic-bezier(.23,1.02,.32,1) forwards;
+    opacity: 0;
+}
+
+.footer-section h4 {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.3rem;
+    color: #B87333;
+    margin-bottom: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.footer-section p {
+    font-family: "Jura", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 16px;
+}
+
+/* Информация о компании */
+.company-info {
+    grid-column: span 2;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3 {
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin: 0;
+    font-weight: 600;
+}
+
+.company-description {
+    font-size: 1rem;
+    color: #bbb;
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(184,115,51,0.1);
+    border: 2px solid rgba(184,115,51,0.3);
+    border-radius: 12px;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: #B87333;
+    border-color: #B87333;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(184,115,51,0.3);
+}
+
+/* Навигация и услуги */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-family: "Jura", sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 0;
+}
+
+.footer-links a::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    color: #B87333;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #B87333;
+    padding-left: 20px;
+}
+
+.footer-links a:hover::before {
+    opacity: 1;
+}
+
+/* Контакты */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.contact-icon {
+    font-size: 1.2rem;
+    min-width: 24px;
+    margin-top: 2px;
+}
+
+.contact-item div p {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+.contact-item div p:last-child {
+    margin-bottom: 0;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* Формы */
+.feedback-form, .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feedback-form input,
+.feedback-form textarea,
+.newsletter-form input {
+    padding: 12px 16px;
+    border: 2px solid rgba(184,115,51,0.2);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-family: "Jura", sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder,
+.newsletter-form input::placeholder {
+    color: #999;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus,
+.newsletter-form input:focus {
+    outline: none;
+    border-color: #B87333;
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 3px rgba(184,115,51,0.1);
+}
+
+.feedback-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.feedback-btn, .newsletter-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #B87333 0%, #d4a574 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: "Ysabeau SC", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.feedback-btn:hover, .newsletter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(184,115,51,0.3);
+}
+
+.newsletter-success {
+    color: #4CAF50;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Нижняя часть footer */
+.footer-bottom {
+    border-top: 1px solid rgba(184,115,51,0.2);
+    padding: 24px 0;
+    background: rgba(0,0,0,0.2);
+}
+
+.footer-bottom-content {
+    font-family:"Ysabeau SC", sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom-left p {
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0 0 12px 0;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-legal a {
+    color: #999;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #B87333;
+}
+
+.payment-methods {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.payment-methods span:first-child {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.payment-icons {
+    display: flex;
+    gap: 8px;
+}
+
+.payment-icons span {
+    font-size: 1.2rem;
+    padding: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.payment-icons span:hover {
+    background: rgba(184,115,51,0.2);
+    transform: scale(1.1);
+}
+
+/* Адаптивность footer */
+@media (max-width: 1200px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 32px;
+    }
+    
+    .company-info {
+        grid-column: span 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        padding: 40px 0 32px 0;
+    }
+    
+    .company-info {
+        grid-column: span 2;
+    }
+    
+    .footer-container {
+        padding: 0 16px;
+    }
+    
+    .footer-section h4 {
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+    }
+    
+    .footer-logo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .footer-logo h3 {
+        font-size: 1.5rem;
+    }
+    
+    .social-links {
+        gap: 12px;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+        gap: 16px;
+    }
+    
+    .payment-methods {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .company-info {
+        grid-column: span 1;
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+    
+    .contact-item {
+        justify-content: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-legal {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+.header-container,
+.header-logo-title,
+.header-title,
+.header-menu {
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(.23,1.02,.32,1) forwards;
+}
+
+.header-container {
+    animation-delay: 0.6s;
+}
+
+.header-logo-title {
+    animation-delay: 0.6s;
+}
+
+.header-title {
+    animation-delay: 0.7s;
+}
+
+.header-menu {
+    animation-delay: 1s;
+}
+
+.slider {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    background: #eaeaea;
+}
+
+.slider-image {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #eaeaea;
+    opacity: 0;
+    transition: opacity 1s;
+    z-index: 1;
+    image-rendering: auto;
+}
+
+.slider-image.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slider-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+    position: relative;
+    margin-top: 470px;
+    margin-bottom: 24px;
+    z-index: 10;
+}
+
+.slider-progress-bar {
+    flex: 1 1 0;
+    height: 4px;
+    background: #d0d0d0;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    max-width: 120px;
+}
+
+.slider-progress-bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    background: #B87333;
+    border-radius: 2px;
+    transition: width 0.2s linear;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.slider-texts {
+    position: absolute;
+    left: 40px;      /* фиксированный отступ слева */
+    top: 40px;       /* фиксированный отступ сверху */
+    width: 400px;  /* фиксированная ширина */
+    height: auto;   /* высота по содержимому */
+    display: block;  /* убираем flex */
+    pointer-events: none;
+    z-index: 20;
+    max-width: 60vw;
+}
+
+.slider-text {
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-family: "Ysabeau SC", sans-serif;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.8s, transform 0.8s;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: pre-line;
+    max-width: 100%;
+    text-align: left;
+    pointer-events: none;
+}
+
+.slider-text.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s, transform 0.8s;
+}
